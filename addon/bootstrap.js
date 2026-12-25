@@ -27,9 +27,12 @@ async function startup({ id, version, resourceURI, rootURI }, reason) {
   const ctx = { rootURI };
   ctx._globalThis = ctx;
 
-  Services.scriptloader.loadSubScript(
+  Services.scriptloader.loadSubScriptWithOptions(
     `${rootURI}/content/scripts/__addonRef__.js`,
-    ctx,
+    {
+      target: ctx,
+      allowUnsafeURL: true,
+    },
   );
   await Zotero.__addonInstance__.hooks.onStartup();
 }
