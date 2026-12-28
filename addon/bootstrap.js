@@ -27,9 +27,10 @@ async function startup({ id, version, resourceURI, rootURI }, reason) {
   const ctx = { rootURI };
   ctx._globalThis = ctx;
 
-  Services.scriptloader.loadSubScript(
-    `${rootURI}/content/scripts/__addonRef__.js`,
-    ctx,
+  // Zotero 11 asks for allowUnsafeURL; earlier versions ignore it.
+  Services.scriptloader.loadSubScriptWithOptions(
+    `${rootURI}content/scripts/__addonRef__.js`,
+    { target: ctx, ignoreCache: true, allowUnsafeURL: true },
   );
   await Zotero.__addonInstance__.hooks.onStartup();
 }
@@ -47,7 +48,9 @@ async function shutdown({ id, version, resourceURI, rootURI }, reason) {
     return;
   }
 
-  await Zotero.__addonInstance__?.hooks.onShutdown();
+  await Zotero.__addonInstance__?.hooks.onShutdown(
+    reason === ADDON_DISABLE || reason === ADDON_UNINSTALL,
+  );
 
   if (chromeHandle) {
     chromeHandle.destruct();

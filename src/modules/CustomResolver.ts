@@ -66,3 +66,12 @@ export function presetSciHubCustomResolvers(automatic = true): Readonly<Readonly
     };
   });
 }
+
+export function isValidResolverURL(url: string): boolean {
+  if (!url.includes("{doi}")) return false;
+  try {
+    return /^https?:$/.test(new URL(url.replace("{doi}", "10.1000/x")).protocol);
+  } catch {
+    return false;
+  }
+}

@@ -1,5 +1,11 @@
 pref-title = PDF Download
+pref-publisherFirst =
+    .label = Fetch PDF: also try the publisher page first (campus network or VPN)
+pref-useInZotero =
+    .label = Let Zotero's Find Full Text, Add by Identifier and browser saving use the sites below
 pref-autoDownload =
-    .label = Automatic PDF Download
-pref-scihub-input = Scihub URL:
+    .label = Mark them for automatic download when saving from the browser
+pref-scihub-input = Sites used by Fetch PDF:
+pref-url-hint = One URL per line, starting with http:// or https://. {"{"}doi{"}"} is added at the end if it is missing.
+pref-privacy = Fetch PDF looks for an open-access copy first. If there is none, the item's DOI is sent to these sites one after another.
 pref-help = { $name } Build { $version }

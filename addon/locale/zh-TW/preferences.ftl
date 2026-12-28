@@ -1,5 +1,11 @@
-pref-title = PDF Download
+pref-title = PDF 下載
+pref-publisherFirst =
+    .label = 取得PDF：同時先嘗試出版社頁面（校園網路或 VPN）
+pref-useInZotero =
+    .label = 允許 Zotero 的「尋找全文」、依識別碼新增和瀏覽器儲存使用以下網址
 pref-autoDownload =
-    .label = 自動下載PDF
-pref-scihub-input = Scihub URL:
+    .label = 從瀏覽器儲存時標記為自動下載
+pref-scihub-input = 「取得PDF」使用的網址：
+pref-url-hint = 每行一個網址，以 http:// 或 https:// 開頭；沒有 {"{"}doi{"}"} 時會自動加在末尾。
+pref-privacy = 「取得PDF」先尋找開放取用版本；找不到時，才把該條目的 DOI 依序傳送給這些網址。
 pref-help = { $name } Build { $version }

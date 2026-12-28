@@ -1,10 +1,10 @@
 import { getString, initLocale } from "./utils/locale";
 import { registerPrefsScripts } from "./modules/preferenceScript";
-import { createZToolkit } from "./utils/ztoolkit";
 import { getPref, setPref } from "./utils/prefs";
 import { sciHubCustomResolver, presetSciHubCustomResolvers } from "./modules/CustomResolver";
 import { CustomResolverManager } from "./modules/CustomResolverManager";
 import { Common } from "./modules/Common";
+import { SciHubFetcher } from "./modules/SciHubFetcher";
 
 async function onStartup() {
   await Promise.all([
@@ -48,21 +48,18 @@ async function onStartup() {
 }
 
 async function onMainWindowLoad(win: _ZoteroTypes.MainWindow): Promise<void> {
-  // Create ztoolkit for every window
-  addon.data.ztoolkit = createZToolkit();
-
-  Common.registerRightClickMenuItem();
+  Common.registerRightClickMenuItem(win);
 }
 
 async function onMainWindowUnload(win: Window): Promise<void> {
-  ztoolkit.unregisterAll();
-  addon.data.dialog?.window?.close();
+  Common.removeMenuItem(win);
 }
 
-function onShutdown(): void {
+// removeResolvers: the plugin is being disabled or uninstalled, not updated.
+function onShutdown(removeResolvers = false): void {
+  SciHubFetcher.cancelAll();
+  if (removeResolvers) CustomResolverManager.shared.detachFromZotero();
   Common.unregisterMenus();
-  ztoolkit.unregisterAll();
-  addon.data.dialog?.window?.close();
   // Remove addon object
   addon.data.alive = false;
   // @ts-expect-error - Plugin instance is not typed
