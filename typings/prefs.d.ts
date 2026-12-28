@@ -8,6 +8,8 @@ declare namespace _ZoteroTypes {
   interface Prefs {
     PluginPrefsMap: {
       "firstInstall": boolean;
+      "useInZotero": boolean;
+      "publisherFirst": boolean;
     };
   }
 }

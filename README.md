@@ -7,7 +7,7 @@ English | [简体中文](doc/README-zhCN.md)
 
 
 # Introduction
-This is a Sci-Hub plugin designed for Zotero 7 and Zotero 8.  
+This is a Sci-Hub plugin designed for Zotero 7 to Zotero 10.  
 This plugin utilizes Zotero's built-in [PDF resolvers](https://www.zotero.org/support/kb/custom_pdf_resolvers) feature.  
 It automatically writes Sci-Hub's resolver into the `extensions.zotero.findPDFs.resolvers` field and enabling automatic PDF downloads from Sci-Hub within Zotero.
 
@@ -18,12 +18,15 @@ It automatically writes Sci-Hub's resolver into the `extensions.zotero.findPDFs.
 # Usage
 Download and install the [latest release xpi file](https://github.com/syt2/zotero-scipdf/releases/latest/download/sci-pdf.xpi).
 
-- For items missing attachments prior to the installation of the plugin, right-click on the item and click on `Find Full Text`.
+- For items missing attachments prior to the installation of the plugin, right-click on the item and click on `Find Full Text` (Zotero: publisher page, open access, then the configured sites) or `Fetch PDF` (this plugin: open access, then the configured sites). `Fetch PDF` works on several selected items and shows a summary at the end.
 - For newly added items with a `DOI`, if the `Automatically download PDFs` option is enabled in the preferences, Zotero will attempt to download the attachments automatically.
 
 ### Add/Remove Sci-Hub Sites
-Upon first installation, the plugin will come pre-configured with some common Sci-Hub sites. If you need to add other Sci-Hub sites or remove existing ones, you can edit them in the plugin's settings. Different sites can be separated by commas `,`.
+Upon first installation, the plugin will come pre-configured with some common Sci-Hub sites. If you need to add other Sci-Hub sites or remove existing ones, you can edit them in the plugin's settings. Enter one URL per line.
+
+### Automatic use by Zotero
+Zotero 10.0.11 ignores the `automatic` mark of a resolver when it saves items. To keep the sites out of Zotero's own lookups, turn off the setting that lets Zotero use them; `Fetch PDF` keeps working.
 
 # FAQs
-- Items missing a `DOI` do not have the "Find Full Text" option and cannot be downloaded via Sci-Hub.
-- Items that already have associated attachments do not have the `Find Full Text` option.
+- Items missing a `DOI` cannot be downloaded via Sci-Hub.
+- `Find Full Text` is shown for items with a DOI, URL or PMCID that have no PDF or EPUB yet.
