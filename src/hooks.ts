@@ -1,10 +1,11 @@
-import { getString, initLocale } from "./utils/locale";
+import { initLocale } from "./utils/locale";
 import { registerPrefsScripts } from "./modules/preferenceScript";
 import { createZToolkit } from "./utils/ztoolkit";
 import { getPref, setPref } from "./utils/prefs";
 import { sciHubCustomResolver, presetSciHubCustomResolvers } from "./modules/CustomResolver";
 import { CustomResolverManager } from "./modules/CustomResolverManager";
 import { Common } from "./modules/Common";
+import { SciHubFetcher } from "./modules/SciHubFetcher";
 
 async function onStartup() {
   await Promise.all([
@@ -15,9 +16,7 @@ async function onStartup() {
 
   initLocale();
 
-
   if (!getPref("firstInstall")) {
-    setPref("firstInstall", true);
     const url = Zotero.Prefs.get("zoteroscihub.scihub_url");
     let autoDownload = false;
     if (Zotero.Prefs.get("zoteroscihub.automatic_pdf_download")) {
@@ -25,15 +24,14 @@ async function onStartup() {
     }
     if (url && typeof url === 'string') {
       const resolver = sciHubCustomResolver(url, autoDownload);
-      CustomResolverManager.shared.appendCustomResolversInZotero([resolver]);
+      CustomResolverManager.shared.setResolvers([resolver]);
     } else {
-      CustomResolverManager.shared.appendCustomResolversInZotero(presetSciHubCustomResolvers(true));
+      CustomResolverManager.shared.setResolvers(presetSciHubCustomResolvers(true));
     }
+    setPref("firstInstall", true);
   } else {
     // Restore saved choices without re-adding defaults or enabling downloads.
-    CustomResolverManager.shared.appendCustomResolversInZotero(
-      CustomResolverManager.shared.customResolvers,
-    );
+    CustomResolverManager.shared.restore();
   }
 
   await Common.registerPrefs();
@@ -59,7 +57,9 @@ async function onMainWindowUnload(win: Window): Promise<void> {
   addon.data.dialog?.window?.close();
 }
 
-function onShutdown(): void {
+function onShutdown(detach = false): void {
+  SciHubFetcher.cancelAll();
+  if (detach) CustomResolverManager.shared.detachFromZotero();
   Common.unregisterMenus();
   ztoolkit.unregisterAll();
   addon.data.dialog?.window?.close();

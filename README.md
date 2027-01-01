@@ -18,12 +18,15 @@ It automatically writes Sci-Hub's resolver into the `extensions.zotero.findPDFs.
 # Usage
 Download and install the [latest release xpi file](https://github.com/syt2/zotero-scipdf/releases/latest/download/sci-pdf.xpi).
 
-- For items missing attachments prior to the installation of the plugin, right-click on the item and click on `Find Full Text`.
+- Select one or more items and choose `Fetch PDF` from the context menu. Items with a PDF or EPUB and libraries that do not allow attachments are skipped.
 - For newly added items with a `DOI`, if the `Automatically download PDFs` option is enabled in the preferences, Zotero will attempt to download the attachments automatically.
 
 ### Add/Remove Sci-Hub Sites
 Upon first installation, the plugin will come pre-configured with some common Sci-Hub sites. If you need to add other Sci-Hub sites or remove existing ones, you can edit them in the plugin's settings. Different sites can be separated by commas `,`.
 
 # FAQs
-- Items missing a `DOI` do not have the "Find Full Text" option and cannot be downloaded via Sci-Hub.
-- Items that already have associated attachments do not have the `Find Full Text` option.
+
+- **Which DOI is used?** The plugin checks the DOI field, a line beginning with `DOI:` in Extra, then the item URL. It ignores references in titles and attachments.
+- **Why did a batch stop?** When every mirror requests verification, the plugin stops and shows one mirror URL. Check that site in a browser or change the sites in preferences, then try again.
+- **How are PDFs named?** The plugin uses Zotero's filename template when automatic renaming is enabled for PDFs. Otherwise it keeps the source filename with a single `.pdf` extension.
+- **What happens when I disable the plugin?** Sci-PDF removes its registered sites from Zotero and restores your saved list when re-enabled. Clearing the list also stops manual lookups.

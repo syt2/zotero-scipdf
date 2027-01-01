@@ -45,7 +45,7 @@ export class Common {
               const items =
                 context.items ??
                 Zotero.getActiveZoteroPane().getSelectedItems();
-              SciHubFetcher.updateItems(items, false);
+              SciHubFetcher.updateItems(items);
             },
           },
         ],
@@ -66,7 +66,7 @@ export class Common {
       },
       commandListener: () => {
         const zoteroPane = Zotero.getActiveZoteroPane();
-        SciHubFetcher.updateItems(zoteroPane.getSelectedItems(), false);
+        SciHubFetcher.updateItems(zoteroPane.getSelectedItems());
       },
       icon: menuIcon,
     });

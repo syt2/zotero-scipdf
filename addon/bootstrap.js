@@ -50,7 +50,9 @@ async function shutdown({ id, version, resourceURI, rootURI }, reason) {
     return;
   }
 
-  await Zotero.__addonInstance__?.hooks.onShutdown();
+  await Zotero.__addonInstance__?.hooks.onShutdown(
+    reason === ADDON_DISABLE || reason === ADDON_UNINSTALL,
+  );
 
   if (chromeHandle) {
     chromeHandle.destruct();
