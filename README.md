@@ -7,7 +7,7 @@ English | [简体中文](doc/README-zhCN.md)
 
 
 # Introduction
-This is a Sci-Hub plugin designed for Zotero 7 and Zotero 8.  
+This is a Sci-Hub plugin designed for Zotero 7 and above.  
 This plugin utilizes Zotero's built-in [PDF resolvers](https://www.zotero.org/support/kb/custom_pdf_resolvers) feature.  
 It automatically writes Sci-Hub's resolver into the `extensions.zotero.findPDFs.resolvers` field and enabling automatic PDF downloads from Sci-Hub within Zotero.
 
