@@ -1,6 +1,6 @@
 {
   "name": "zotero-scipdf",
-  "version": "8.1.2",
+  "version": "9.0.0",
   "description": "Download PDF from Sci-Hub automatically For Zotero",
   "config": {
     "addonName": "Sci-PDF",
